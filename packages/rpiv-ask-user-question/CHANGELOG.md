@@ -13,6 +13,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Report Pi as blocked (OSC 7501 `question` status) while the questionnaire waits, by passing `blocked` to `ctx.ui.custom`. Terminals such as herdr-core showed Pi as "working" during `ask_user_question`. Mirrors upstream juicesharp/rpiv-mono#345; older Pi ignores the option.
 - Tell the model, in the tool description and prompt guidelines, that the user cannot see its thinking, so any explanation the questions depend on must be visible message text sent before the call. Models were drafting that context only in their reasoning and then asking about "the rules above".
 - Cancel pending questionnaires on actual signal abort, reset, and shutdown; close custom UI through the host completion callback. Keep the public blocked event active throughout delayed legacy RPC fallback.
 - Render `ask_user_question` in Pi's space-reserving editor area, not an overlay. Keep the standard questionnaire at natural height with width-safe rendering; leave viewport and transcript navigation to the host without terminal-height caps or custom pane scrolling.

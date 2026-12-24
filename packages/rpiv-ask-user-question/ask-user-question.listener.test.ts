@@ -39,7 +39,10 @@ async function drive(script: (component: QuestionnaireSessionComponent) => void,
 		undefined as never,
 		{ hasUI: true, ui: { custom, onTerminalInput } } as never,
 	);
-	expect(custom).toHaveBeenCalledWith(expect.any(Function), { overlay: false });
+	expect(custom).toHaveBeenCalledWith(expect.any(Function), {
+		overlay: false,
+		blocked: { kind: "question", message: expect.any(String) },
+	});
 	expect(onTerminalInput).not.toHaveBeenCalled();
 	return result;
 }

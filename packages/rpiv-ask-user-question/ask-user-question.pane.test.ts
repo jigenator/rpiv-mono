@@ -86,7 +86,10 @@ describe("ask_user_question — SDK/native natural-height pane", () => {
 					mode === "legacy" ? ({ ...context, mode: undefined } as unknown as ExtensionContext) : context;
 				const tool = session.extensionRunner.getToolDefinition("ask_user_question")!;
 				const result = await tool.execute("test", params, undefined, undefined, toolContext);
-				expect(custom).toHaveBeenCalledWith(expect.any(Function), { overlay: false });
+				expect(custom).toHaveBeenCalledWith(expect.any(Function), {
+					overlay: false,
+					blocked: { kind: "question", message: expect.any(String) },
+				});
 				expect(result.details).toMatchObject({ cancelled: false, answers: [{ answer: "date-fns" }] });
 				expect(lines.length).toBeGreaterThan(9);
 				expect(resized).toEqual(lines);

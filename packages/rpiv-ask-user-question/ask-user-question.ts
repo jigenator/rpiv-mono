@@ -333,6 +333,12 @@ export function registerAskUserQuestionTool(pi: ExtensionAPI): void {
 				return buildQuestionnaireResponse(cancelledQuestionnaire(), typed);
 			}
 
+			// `blocked` makes Pi report OSC 7501 blocked status (Pi >= 1.x); older Pi ignores it.
+			// Passed via a variable because the pinned 0.80 typings predate the option.
+			const paneOptions = {
+				overlay: false,
+				blocked: { kind: "question" as const, message: typed.questions[0]?.question ?? "Question" },
+			};
 			emitAskUserBlockedEvent(pi, true);
 			const wait = createQuestionWait(pi, signal);
 			pending.add(wait.cancel);
@@ -354,7 +360,7 @@ export function registerAskUserQuestionTool(pi: ExtensionAPI): void {
 							})(tui, theme, keybindings, finish);
 						},
 						// Reserve space in Pi's editor dock; an overlay would block transcript scrolling.
-						{ overlay: false },
+						paneOptions,
 					),
 					wait.cancelled,
 				]);
